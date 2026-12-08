@@ -12,10 +12,31 @@
       <div>
         <span class="pill status-pill" id="server-status">● CONECTANDO...</span>
         <h1>PsyEngine // Clinical Ops</h1>
-        <p class="subtitle">Gestão de grade clínica, modalidades e sustentabilidade financeira.</p>
+        <p class="subtitle">Gestão de grade clínica, trava de conflitos e otimização linear (PuLP).</p>
       </div>
-      <a href="/docs" target="_blank" class="pill link-pill">API Swagger ↗</a>
+      <div class="top-actions">
+        <button id="btn-optimize" class="pill action-pill">∑ Otimizar Grade (PuLP)</button>
+        <a href="/docs" target="_blank" class="pill link-pill">API Swagger ↗</a>
+      </div>
     </header>
+
+    <!-- Banner de alerta para conflitos (HTTP 409) -->
+    <div id="alert-box" class="alert-box hidden"></div>
+
+    <!-- Painel de resultado do Otimizador PuLP -->
+    <section id="optimizer-panel" class="card optimizer-card hidden">
+      <div class="list-header">
+        <div>
+          <h2>Proposta de Grade Sem Conflitos (Solver CBC)</h2>
+          <p class="mono-muted" id="optimizer-summary"></p>
+        </div>
+        <div class="actions">
+          <button id="btn-apply-opt" class="btn-small btn-white">Aplicar no Banco</button>
+          <button id="btn-close-opt" class="btn-small">Fechar</button>
+        </div>
+      </div>
+      <div id="optimizer-list" class="patients-list"></div>
+    </section>
 
     <!-- Métricas em tempo real -->
     <section class="metrics-grid">
@@ -31,11 +52,33 @@
         <span class="metric-label">VAGAS SOCIAIS ATIVAS</span>
         <strong class="metric-value" id="metric-social">0 / 0</strong>
       </div>
+      <div class="card metric-card">
+        <span class="metric-label">OCUPAÇÃO SEMANAL</span>
+        <strong class="metric-value" id="metric-occupancy">0 / 48</strong>
+      </div>
+    </section>
+
+    <!-- Grade Visual de Horários -->
+    <section class="card schedule-card">
+      <div class="list-header">
+        <div>
+          <h2>Grade Visual Semanal</h2>
+          <p class="mono-muted">Clique em qualquer horário <strong>+ Livre</strong> para preencher o cadastro abaixo.</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><i class="dot occupied"></i> Ocupado</span>
+          <span class="legend-item"><i class="dot biweekly"></i> Quinzenal (50%)</span>
+          <span class="legend-item"><i class="dot free"></i> Livre</span>
+        </div>
+      </div>
+
+      <div class="schedule-scroll">
+        <div id="schedule-grid" class="schedule-grid"></div>
+      </div>
     </section>
 
     <main class="workspace">
-      <!-- Formulário de inserção -->
-      <section class="card form-card">
+      <section class="card form-card" id="form-section">
         <h2>Novo Atendimento</h2>
         <form id="patient-form">
           <div class="field">
@@ -92,10 +135,9 @@
         </form>
       </section>
 
-      <!-- Lista conectada ao SQLite -->
       <section class="card list-card">
         <div class="list-header">
-          <h2>Grade Cadastrada</h2>
+          <h2>Registros Cadastrados</h2>
           <span class="mono-muted" id="total-count">0 registros</span>
         </div>
         <div id="patients-list" class="patients-list"></div>
