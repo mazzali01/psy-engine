@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyEngine // Schedule & Pricing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <span class="pill status-pill" id="server-status">● CONECTANDO...</span>
+        <h1>PsyEngine // Clinical Ops</h1>
+        <p class="subtitle">Gestão de grade clínica, modalidades e sustentabilidade financeira.</p>
+      </div>
+      <a href="/docs" target="_blank" class="pill link-pill">API Swagger ↗</a>
+    </header>
+
+    <!-- Métricas em tempo real -->
+    <section class="metrics-grid">
+      <div class="card metric-card">
+        <span class="metric-label">PACIENTES ATIVOS</span>
+        <strong class="metric-value" id="metric-active">0</strong>
+      </div>
+      <div class="card metric-card">
+        <span class="metric-label">RECEITA MENSAL ESTIMADA</span>
+        <strong class="metric-value" id="metric-revenue">R$ 0,00</strong>
+      </div>
+      <div class="card metric-card">
+        <span class="metric-label">VAGAS SOCIAIS ATIVAS</span>
+        <strong class="metric-value" id="metric-social">0 / 0</strong>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <!-- Formulário de inserção -->
+      <section class="card form-card">
+        <h2>Novo Atendimento</h2>
+        <form id="patient-form">
+          <div class="field">
+            <label for="name">Identificação / Iniciais</label>
+            <input type="text" id="name" placeholder="Ex.: M.S. (Adulto)" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="modality">Modalidade</label>
+              <select id="modality">
+                <option value="Online">Online</option>
+                <option value="Presencial">Presencial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="frequency">Frequência</label>
+              <select id="frequency">
+                <option value="Semanal">Semanal (4x/mês)</option>
+                <option value="Quinzenal">Quinzenal (2x/mês)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="preferred_day">Dia da Semana</label>
+              <select id="preferred_day">
+                <option value="Segunda">Segunda-feira</option>
+                <option value="Terça">Terça-feira</option>
+                <option value="Quarta">Quarta-feira</option>
+                <option value="Quinta">Quinta-feira</option>
+                <option value="Sexta">Sexta-feira</option>
+                <option value="Sábado">Sábado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="preferred_time">Horário</label>
+              <input type="time" id="preferred_time" value="14:00" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="session_fee">Valor por Sessão (R$)</label>
+            <input type="number" id="session_fee" step="0.01" min="0" value="150.00" required />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="is_social_tier" />
+            <span>Atendimento em faixa de valor social</span>
+          </label>
+
+          <button type="submit" class="btn-primary">Salvar na Grade</button>
+        </form>
+      </section>
+
+      <!-- Lista conectada ao SQLite -->
+      <section class="card list-card">
+        <div class="list-header">
+          <h2>Grade Cadastrada</h2>
+          <span class="mono-muted" id="total-count">0 registros</span>
+        </div>
+        <div id="patients-list" class="patients-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
